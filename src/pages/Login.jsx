@@ -1,6 +1,6 @@
 import { useState, useContext } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Mail, Lock, LogIn, Image, Sparkles } from "lucide-react";
 import { toast } from "sonner"
+
 
 const Login = () => {
   const [form, setForm] = useState({ email: "", password: "" });
@@ -106,15 +107,6 @@ const Login = () => {
                 </div>
               </div>
 
-              {/* Forgot Password Link */}
-              <div className="flex items-center justify-end">
-                <a
-                  href="#"
-                  className="text-sm text-blue-600 hover:text-blue-700 font-medium hover:underline transition-colors"
-                >
-                  Forgot password?
-                </a>
-              </div>
 
               {/* Login Button */}
               <Button
@@ -150,12 +142,12 @@ const Login = () => {
               <div className="text-center pt-4">
                 <p className="text-sm text-slate-600">
                   Don't have an account?{" "}
-                  <a
-                    href="/register"
+                  <Link 
+                    to="/register" 
                     className="text-blue-600 hover:text-blue-700 font-semibold hover:underline transition-colors"
                   >
                     Sign up
-                  </a>
+                  </Link>
                 </p>
               </div>
             </div>

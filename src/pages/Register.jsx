@@ -1,6 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -46,7 +46,7 @@ const Register = () => {
   const passwordStrength = getPasswordStrength();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-violet-50 via-purple-50 to-fuchsia-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-linear-to-br from-violet-50 via-purple-50 to-fuchsia-50 flex items-center justify-center p-4">
       {/* Animated Background Decoration */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-20 right-10 w-72 h-72 bg-violet-300/30 rounded-full blur-3xl animate-pulse"></div>
@@ -57,7 +57,7 @@ const Register = () => {
       <div className="w-full max-w-md relative z-10">
         {/* Logo/Brand Section */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-violet-600 to-fuchsia-600 rounded-2xl shadow-lg mb-4 transform hover:scale-110 transition-transform duration-300">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-linear-to-br from-violet-600 to-fuchsia-600 rounded-2xl shadow-lg mb-4 transform hover:scale-110 transition-transform duration-300">
             <Image className="w-8 h-8 text-white" />
           </div>
           <h1 className="text-3xl font-bold text-slate-900 mb-2">Create Account</h1>
@@ -170,7 +170,7 @@ const Register = () => {
 
               {/* Terms & Conditions */}
               <div className="flex items-start space-x-2 bg-slate-50 p-3 rounded-lg">
-                <CheckCircle2 className="w-5 h-5 text-violet-600 mt-0.5 flex-shrink-0" />
+                <CheckCircle2 className="w-5 h-5 text-violet-600 mt-0.5 shrink-0" />
                 <p className="text-xs text-slate-600">
                   By signing up, you agree to our{" "}
                   <a href="#" className="text-violet-600 hover:underline font-medium">
@@ -187,7 +187,7 @@ const Register = () => {
               <Button
                 onClick={handleSubmit}
                 disabled={isLoading}
-                className="w-full h-11 bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-700 hover:to-fuchsia-700 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+                className="w-full h-11 bg-linear-to-r from-violet-600 to-fuchsia-600 hover:from-violet-700 hover:to-fuchsia-700 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
               >
                 {isLoading ? (
                   <div className="flex items-center gap-2">
@@ -206,9 +206,12 @@ const Register = () => {
               <div className="text-center pt-4">
                 <p className="text-sm text-slate-600">
                   Already have an account?{" "}
-                  <a href="#" className="text-violet-600 hover:text-violet-700 font-semibold hover:underline transition-colors">
+                  <Link
+                    to="/"
+                    className="text-violet-600 hover:text-violet-700 font-semibold hover:underline transition-colors"
+                  >
                     Sign in
-                  </a>
+                  </Link>
                 </p>
               </div>
             </div>
